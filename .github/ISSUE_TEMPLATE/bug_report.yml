@@ -1,0 +1,44 @@
+name: Bug Report
+description: Report a bug, crash, or compatibility issue in FriendShield
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Thank you for taking the time to report a bug! Please fill in the details below so we can reproduce it cleanly.
+  - type: input
+    id: mc_version
+    attributes:
+      label: Minecraft & FriendShield Version
+      placeholder: "e.g., Minecraft 1.21.11 / FriendShield 1.0.0+mc1.21.11"
+    validations:
+      required: true
+  - type: input
+    id: fabric_versions
+    attributes:
+      label: Fabric Loader, Fabric API & Optional Mods
+      placeholder: "e.g., Fabric Loader 0.20.1, Fabric API 0.141.7+1.21.11, Mod Menu 17.0.1"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Clear description of the bug and what you expected to happen.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Press F8 to open FriendShield
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant Log Output
+      description: Paste any relevant lines from latest.log (remove personal file paths or tokens if needed).
+      render: text

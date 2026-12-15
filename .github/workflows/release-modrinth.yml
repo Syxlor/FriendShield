@@ -1,0 +1,172 @@
+name: Release and Publish to Modrinth
+
+on:
+  release:
+    types: [published]
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      version_type:
+        description: 'Modrinth release channel'
+        required: true
+        default: 'release'
+        type: choice
+        options:
+          - release
+          - beta
+          - alpha
+      version_status:
+        description: 'Modrinth version visibility'
+        required: true
+        default: 'listed'
+        type: choice
+        options:
+          - listed
+          - draft
+          - unlisted
+      publish_github_release:
+        description: 'Also create/update a GitHub Release with all 27 JARs'
+        required: false
+        default: false
+        type: boolean
+      dry_run:
+        description: 'Validate JARs without uploading to Modrinth'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  core-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 25 and JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: |
+            17
+            25
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Run core unit tests
+        run: |
+          chmod +x ./gradlew
+          ./gradlew :core:test --no-daemon
+
+  build-targets:
+    needs: core-tests
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        mc:
+          - "1.19.1"
+          - "1.19.2"
+          - "1.19.3"
+          - "1.19.4"
+          - "1.20"
+          - "1.20.1"
+          - "1.20.2"
+          - "1.20.3"
+          - "1.20.4"
+          - "1.20.5"
+          - "1.20.6"
+          - "1.21"
+          - "1.21.1"
+          - "1.21.2"
+          - "1.21.3"
+          - "1.21.4"
+          - "1.21.5"
+          - "1.21.6"
+          - "1.21.7"
+          - "1.21.8"
+          - "1.21.9"
+          - "1.21.10"
+          - "1.21.11"
+          - "26.1"
+          - "26.1.1"
+          - "26.1.2"
+          - "26.2"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDKs (17, 21, 25)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: |
+            17
+            21
+            25
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build target ${{ matrix.mc }}
+        run: |
+          chmod +x ./gradlew
+          ./gradlew :mod:build --no-daemon "-PtargetMc=${{ matrix.mc }}"
+
+      - name: Upload built JAR artifact for ${{ matrix.mc }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: friendshield-mc-${{ matrix.mc }}
+          path: releases/mc-${{ matrix.mc }}/*.jar
+
+  publish:
+    needs: [core-tests, build-targets]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download all 27 built JARs
+        uses: actions/download-artifact@v4
+        with:
+          pattern: friendshield-mc-*
+          merge-multiple: true
+          path: dist-jars
+
+      - name: Read mod metadata
+        id: meta
+        run: |
+          MOD_VER=$(grep '^mod_version=' gradle.properties | cut -d'=' -f2 | tr -d '[:space:]')
+          echo "tag=v${MOD_VER}" >> "$GITHUB_OUTPUT"
+
+      - name: Attach all 27 JARs to GitHub Release (on release/tag/manual toggle)
+        if: ${{ github.event_name == 'release' || startsWith(github.ref, 'refs/tags/v') || inputs.publish_github_release }}
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event_name == 'release' && github.event.release.tag_name || (startsWith(github.ref, 'refs/tags/') && github.ref_name || steps.meta.outputs.tag) }}
+          name: FriendShield ${{ steps.meta.outputs.tag }}
+          files: dist-jars/*.jar
+          body_path: CHANGELOG.md
+          prerelease: ${{ inputs.version_type == 'beta' || inputs.version_type == 'alpha' || github.event.release.prerelease }}
+
+      - name: Publish all 27 versions to Modrinth
+        env:
+          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+        run: |
+          if [ -z "${MODRINTH_TOKEN:-}" ] && [ "${{ inputs.dry_run }}" != "true" ] && [ "${{ github.event_name }}" != "workflow_dispatch" ]; then
+            echo "::warning::MODRINTH_TOKEN repository secret is not set; skipping Modrinth upload. Add MODRINTH_TOKEN in Settings -> Secrets and variables -> Actions, then run this workflow."
+            exit 0
+          fi
+          ARGS="--project friendshield --jars-dir dist-jars"
+          VERSION_TYPE="${{ inputs.version_type || (github.event.release.prerelease && 'beta' || 'release') }}"
+          VERSION_STATUS="${{ inputs.version_status || 'listed' }}"
+          ARGS="$ARGS --version-type $VERSION_TYPE --status $VERSION_STATUS"
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            ARGS="$ARGS --dry-run"
+          fi
+          python3 scripts/publish_modrinth.py $ARGS

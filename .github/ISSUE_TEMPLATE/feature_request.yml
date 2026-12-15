@@ -1,0 +1,26 @@
+name: Feature Request
+description: Suggest a new capability or UI/UX improvement for FriendShield
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or Goal
+      description: What gameplay, UI, or compatibility scenario would this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed Solution
+      description: How should the feature behave across GUI, commands (/fs), and persistence?
+    validations:
+      required: true
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope Acknowledgment
+      options:
+        - label: I understand FriendShield is strictly client-side and will not bypass server rules or alter server teams/scoreboards.
+          required: false
