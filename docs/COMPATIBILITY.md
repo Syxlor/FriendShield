@@ -2,7 +2,7 @@
 
 ## Supported Platforms
 
-- **Minecraft Java Edition:** `1.19.1` through `26.2` (27 stable releases; no snapshots or experimental builds)
+- **Minecraft Java Edition:** `1.19.1` through `26.4` (29 stable releases; no snapshots or experimental builds)
 - **Mod Loader:** Fabric Loader (`>=0.18.1` depending on target)
 - **Required Dependency:** Fabric API matching the Minecraft version
 - **Side:** Client-side only (`"environment": "client"`) — safe to use on vanilla, Spigot, Paper, Velocity, or Fabric servers without installing the mod server-side
@@ -25,6 +25,8 @@ It does **not** alter server-side teams, scoreboards, incoming damage, TNT, End 
 
 | Era | Minecraft Versions | Notable API Differences |
 | :--- | :--- | :--- |
+| `era-26.4` | `26.4` | Unobfuscated; `GuiPipeline.TEXTURED`, single-arg `extractBackground`/`extractRenderState`/`extractContents` |
+| `era-26.3` | `26.3` | Unobfuscated; SDL3 `InputConstants.Type.KEYBOARD`, `KeyEvent.isConfirmation()`, `Blaze3D.openPath()` |
 | `era-26.2` | `26.2` | Unobfuscated; `minecraft.gui.screen()/setScreen()`, `GuiGraphicsExtractor`, `ClientCommands`, `KeyMappingHelper` |
 | `era-26.1` | `26.1`, `26.1.1`, `26.1.2` | Unobfuscated; `minecraft.screen/setScreen()`, `GuiGraphicsExtractor` |
 | `era-1.21.11` | `1.21.11` | `Identifier`, `net.minecraft.util.Util`, `PiercingWeapon`, `renderOutline` |

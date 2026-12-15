@@ -24,7 +24,7 @@ Covered unit test suites (`core/src/test/java/dev/friendshield/`):
 
 ## Multi-Version Compilation Matrix
 
-Compile and verify all 27 supported Minecraft releases (`1.19.1` through `26.2`) via:
+Compile and verify all 29 supported Minecraft releases (`1.19.1` through `26.4`) via:
 
 ```powershell
 .\scripts\build-all.ps1

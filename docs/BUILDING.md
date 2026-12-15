@@ -4,7 +4,7 @@ FriendShield uses a **Gradle multi-project build** with a single pure Java 17 `:
 
 ## Prerequisites
 
-- **Temurin JDK 25** (set as `JAVA_HOME` for the Gradle daemon so Fabric Loom `1.19.7` supports both obfuscated `1.19.1–1.21.11` and unobfuscated `26.1–26.2` targets)
+- **Temurin JDK 25** (set as `JAVA_HOME` for the Gradle daemon so Fabric Loom `1.19.7` supports both obfuscated `1.19.1–1.21.11` and unobfuscated `26.1–26.4` targets)
 - **Temurin JDK 21** (for `1.20.5–1.21.11`)
 - **Temurin JDK 17** (for `:core` and `1.19.1–1.20.4`)
 
@@ -30,7 +30,7 @@ The final release JAR is automatically copied to:
 releases/mc-<version>/friendshield-<mod_version>+mc<version>.jar
 ```
 
-### 3. Build All 27 Supported Releases
+### 3. Build All 29 Supported Releases
 
 **Windows (PowerShell):**
 
@@ -53,8 +53,8 @@ releases/mc-<version>/friendshield-<mod_version>+mc<version>.jar
 
 GitHub Actions includes two workflows under `.github/workflows/`:
 
-1. **`build.yml` (`Build and Test`):** Runs on every push/PR to `main`. Executes `:core:test` on JDK 17 and builds all 27 stable Minecraft releases (`1.19.1`–`26.2`), uploading each JAR as a workflow artifact.
-2. **`release-modrinth.yml` (`Release and Publish to Modrinth`):** Runs on GitHub Release publish or manual **Run workflow** dispatch. It runs `:core:test`, builds all 27 JARs, optionally attaches them to a GitHub Release, and uploads each version directly to **Modrinth** (`https://modrinth.com/project/friendshield`) via `scripts/publish_modrinth.py`.
+1. **`build.yml` (`Build and Test`):** Runs on every push/PR to `main`. Executes `:core:test` on JDK 17 and builds all 29 stable Minecraft releases (`1.19.1`–`26.4`), uploading each JAR as a workflow artifact.
+2. **`release-modrinth.yml` (`Release and Publish to Modrinth`):** Runs on GitHub Release publish or manual **Run workflow** dispatch. It runs `:core:test`, builds all 29 JARs, publishes Maven packages (`:core` and `:mod`) to **GitHub Packages**, optionally attaches all JARs to a GitHub Release, and uploads each version directly to **Modrinth** (`https://modrinth.com/project/friendshield`) via `scripts/publish_modrinth.py`.
 
 ### Configuring Your Modrinth API Key (`MODRINTH_TOKEN`)
 

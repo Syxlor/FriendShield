@@ -23,7 +23,7 @@ from pathlib import Path
 API_BASE = "https://api.modrinth.com/v2"
 FABRIC_API_PROJECT_ID = "P7dR8mSH"
 MOD_MENU_PROJECT_ID = "mOgUt4GM"
-FEATURED_MC_VERSIONS = {"26.2", "1.21.11"}
+FEATURED_MC_VERSIONS = {"26.4", "26.3", "1.21.11"}
 
 
 def read_properties(path: Path) -> dict[str, str]:
@@ -150,6 +150,8 @@ def main() -> int:
                         help="Optional directory containing release JARs (checks flat and mc-<ver>/ subdirs)")
     parser.add_argument("--dry-run", action="store_true",
                         help="Validate JARs and print planned uploads without calling Modrinth")
+    parser.add_argument("--update-icon", action="store_true",
+                        help="Attempt to update the Modrinth project icon from assets/friendshield/icon.png")
     args = parser.parse_args()
 
     repo_root = Path(__file__).resolve().parent.parent
@@ -205,6 +207,22 @@ def main() -> int:
         raise RuntimeError(f"Unexpected project response for {args.project}: {project_obj}")
     project_id = project_obj["id"]
     print(f"Resolved Modrinth project '{args.project}' -> id={project_id} (title={project_obj.get('title')})")
+
+    if args.update_icon:
+        icon_path = repo_root / "adapters" / "shared-resources" / "main" / "assets" / "friendshield" / "icon.png"
+        if icon_path.is_file() and icon_path.stat().st_size <= 256 * 1024:
+            try:
+                api_request(
+                    "PATCH",
+                    f"{API_BASE}/project/{project_id}/icon?ext=png",
+                    token,
+                    user_agent,
+                    body=icon_path.read_bytes(),
+                    content_type="image/png",
+                )
+                print(f"Updated Modrinth project icon from {icon_path.name}")
+            except RuntimeError as err:
+                print(f"[warn] Could not update Modrinth project icon (token may lack PROJECT_WRITE scope): {err}")
 
     _, existing_versions, _ = api_request("GET", f"{API_BASE}/project/{project_id}/version", token, user_agent)
     existing_numbers = {

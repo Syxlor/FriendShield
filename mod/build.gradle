@@ -161,3 +161,33 @@ tasks.register('copyReleaseJar', Copy) {
 tasks.named('build') {
     finalizedBy tasks.named('copyReleaseJar')
 }
+
+publishing {
+    publications {
+        mavenJava(MavenPublication) {
+            from components.java
+            artifactId = rootProject.archives_base_name
+            pom {
+                name = "FriendShield (MC ${mcVersion})"
+                description = "Client-side Fabric friendly-fire protection mod for Minecraft ${mcVersion}."
+                url = 'https://github.com/Syxlor/FriendShield'
+                licenses {
+                    license {
+                        name = 'MIT License'
+                        url = 'https://opensource.org/licenses/MIT'
+                    }
+                }
+            }
+        }
+    }
+    repositories {
+        maven {
+            name = 'GitHubPackages'
+            url = uri('https://maven.pkg.github.com/Syxlor/FriendShield')
+            credentials {
+                username = project.findProperty('gpr.user') ?: System.getenv('GITHUB_ACTOR') ?: ''
+                password = project.findProperty('gpr.key') ?: System.getenv('GITHUB_TOKEN') ?: ''
+            }
+        }
+    }
+}

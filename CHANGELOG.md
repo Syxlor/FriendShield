@@ -2,6 +2,15 @@
 
 All notable changes to **FriendShield** will be documented in this file.
 
+## [1.0.1] - 2026-12-15
+
+### Added
+- **Minecraft `26.3` and `26.4` support** (`era-26.3` for SDL3 `InputConstants`/`KeyEvent`/`Blaze3D.openPath`, and `era-26.4` for `GuiPipeline.TEXTURED` and single-argument GUI extraction hooks), bringing total support to **29 stable releases (`1.19.1`–`26.4`)**.
+- **GitHub Packages Maven publishing** (`dev.friendshield:friendshield-core` and `dev.friendshield:friendshield`) via `https://maven.pkg.github.com/Syxlor/FriendShield` and automated workflow publishing.
+
+### Changed
+- **Updated official FriendShield logo (`assets/friendshield/icon.png`)** across all 29 version JARs (`1.19.1`–`26.4`).
+
 ## [1.0.0] - 2026-12-15
 
 ### Added

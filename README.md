@@ -6,7 +6,7 @@
 
 **Protect Your Friends. Own the Fight.**
 
-A lightweight, client-side **Fabric** utility mod for Minecraft Java Edition **`1.19.1` – `26.2`** that prevents accidental friendly-fire attacks against configured friends with customizable per-friend visuals, dual-mode UI (**Custom** & **Vanilla**), customizable accent colors, full `/fs` command parity, atomic local persistence, and validated `.fhprofile` sharing.
+A lightweight, client-side **Fabric** utility mod for Minecraft Java Edition **`1.19.1` – `26.4`** that prevents accidental friendly-fire attacks against configured friends with customizable per-friend visuals, dual-mode UI (**Custom** & **Vanilla**), customizable accent colors, full `/fs` command parity, atomic local persistence, and validated `.fhprofile` sharing.
 
 **Author:** Tasfiq • **Mod Development Team:** [SYXLOR STUDIOS](https://github.com/Syxlor)
 
@@ -56,7 +56,7 @@ A lightweight, client-side **Fabric** utility mod for Minecraft Java Edition **`
 
 - **Language:** Java `17` (`:core`), Java `17` / `21` / `25` per target Minecraft version (`:mod`)
 - **Mod Loader:** Fabric Loader (`>=0.18.1`, see per-version descriptor in `versions/<mc>.properties`)
-- **Build System:** Gradle multi-project (`net.fabricmc.fabric-loom-remap` for `1.19.1–1.21.11`, `net.fabricmc.fabric-loom` for `26.1–26.2`)
+- **Build System:** Gradle multi-project (`net.fabricmc.fabric-loom-remap` for `1.19.1–1.21.11`, `net.fabricmc.fabric-loom` for `26.1–26.4`)
 - **Libraries:** `gson:2.11.0`, `slf4j-api:2.0.16`, JUnit 5 `5.11.4` (`:core` test suite)
 - **Required Runtime Dependency:** Fabric API matching your Minecraft version
 - **Optional Runtime Integration:** [Mod Menu](https://modrinth.com/mod/modmenu)
@@ -66,10 +66,12 @@ A lightweight, client-side **Fabric** utility mod for Minecraft Java Edition **`
 
 ## Compatibility & Supported Versions
 
-FriendShield targets **27 stable Minecraft Java Edition releases** from **`1.19.1` through `26.2`** *(no snapshots or experimental releases)*. Compiled release JARs live under `releases/mc-<version>/`.
+FriendShield targets **29 stable Minecraft Java Edition releases** from **`1.19.1` through `26.4`** *(no snapshots or experimental releases)*. Compiled release JARs live under `releases/mc-<version>/`.
 
 | Minecraft | Java | Fabric API | Mod Menu *(optional)* | Adapter Era | Loom Plugin |
 | :--- | :---: | :--- | :--- | :--- | :--- |
+| `26.4` | 25 | `0.169.4+26.4` | `22.0.0-rc.1` | `era-26.4` | `net.fabricmc.fabric-loom` |
+| `26.3` | 25 | `0.169.4+26.3` | `21.0.3` | `era-26.3` | `net.fabricmc.fabric-loom` |
 | `26.2` | 25 | `0.161.2+26.2` | `20.0.5` | `era-26.2` | `net.fabricmc.fabric-loom` |
 | `26.1.2` | 25 | `0.155.5+26.1.2` | `18.1.0-beta.2` | `era-26.1` | `net.fabricmc.fabric-loom` |
 | `26.1.1` | 25 | `0.145.4+26.1.1` | `18.1.0-beta.2` | `era-26.1` | `net.fabricmc.fabric-loom` |
@@ -182,7 +184,7 @@ FriendShield/
 │   ├── shared-client/            # Shared client bootstrap & Mod Menu integration
 │   ├── shared-resources/         # Shared fabric.mod.json, icon.png, en_us.json
 │   └── era-*/                    # Thin per-era Minecraft/Fabric API adapters
-├── versions/                     # Per-release .properties descriptors (1.19.1–26.2)
+├── versions/                     # Per-release .properties descriptors (1.19.1–26.4)
 ├── scripts/                      # build-all.ps1, build-all.sh, publish_modrinth.py
 ├── releases/                     # Compiled release JARs organized by mc-<version>/
 ├── docs/                         # Technical documentation suite
@@ -196,7 +198,7 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/VERSION_PORTING.md](d
 ## Building from Source & Development
 
 ### Prerequisites
-- **Temurin JDK 25** (set as `JAVA_HOME` for Gradle so Fabric Loom `1.19.7` supports both obfuscated `1.19.1–1.21.11` and unobfuscated `26.1–26.2` targets)
+- **Temurin JDK 25** (set as `JAVA_HOME` for Gradle so Fabric Loom `1.19.7` supports both obfuscated `1.19.1–1.21.11` and unobfuscated `26.1–26.4` targets)
 - **Temurin JDK 21** (for `1.20.5–1.21.11`) and **JDK 17** (for `:core` and `1.19.1–1.20.4`) — resolved automatically via Gradle toolchains
 
 ### Commands
@@ -208,7 +210,7 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/VERSION_PORTING.md](d
 # Build a single Minecraft version (outputs to releases/mc-1.21.11/)
 .\gradlew.bat :mod:build --no-daemon "-PtargetMc=1.21.11"
 
-# Build all 27 supported Minecraft releases
+# Build all 29 supported Minecraft releases
 .\scripts\build-all.ps1
 ```
 
@@ -235,7 +237,7 @@ This repository includes `.github/workflows/build.yml` (CI build/test on push/PR
 1. Generate a Personal Access Token on Modrinth (**Account Settings → Personal Access Tokens**) with **`CREATE_VERSION`** scope.
 2. In your GitHub repository, open **Settings → Secrets and variables → Actions → New repository secret**.
 3. Set **Name** = `MODRINTH_TOKEN` and paste your token as the **Secret**.
-4. Trigger **Release and Publish to Modrinth** in GitHub **Actions** (or publish a GitHub Release / push a `v*` tag). All 27 version builds publish directly to **`https://modrinth.com/project/friendshield`**.
+4. Trigger **Release and Publish to Modrinth** in GitHub **Actions** (or publish a GitHub Release / push a `v*` tag). All 29 version builds publish to **`https://modrinth.com/project/friendshield`**, GitHub Releases, and GitHub Packages (`https://maven.pkg.github.com/Syxlor/FriendShield`).
 
 You can also upload built `releases/` JARs directly from your terminal without saving the key to disk:
 

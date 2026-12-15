@@ -10,8 +10,8 @@ FriendShield is structured as a clean, multi-version Gradle workspace separating
 | `mod/` | Dynamic Fabric Loom build target configured by `versions/<mc>.properties` (`-PtargetMc=<version>`). Embeds `:core` classes and copies the final JAR to `releases/mc-<version>/`. |
 | `adapters/shared-client/` | Shared client bootstrap (`FriendShieldApp`, `FriendShieldClient`) and optional Mod Menu integration (`FriendShieldModMenuIntegration`). |
 | `adapters/shared-resources/` | Shared `fabric.mod.json`, official mod icon (`assets/friendshield/icon.png`), and localization (`en_us.json`). |
-| `adapters/era-*/` | Thin per-era Minecraft/Fabric shims isolating rendering, input, command, keybind, and Mixin API changes across `1.19.1`–`26.2`. |
-| `versions/` | Declarative `.properties` descriptors for all 27 stable Minecraft releases. |
+| `adapters/era-*/` | Thin per-era Minecraft/Fabric shims isolating rendering, input, command, keybind, and Mixin API changes across `1.19.1`–`26.4`. |
+| `versions/` | Declarative `.properties` descriptors for all 29 stable Minecraft releases. |
 
 ## Core Principles
 

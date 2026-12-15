@@ -1,5 +1,6 @@
 plugins {
     id 'java-library'
+    id 'maven-publish'
 }
 
 group = 'dev.friendshield'
@@ -27,11 +28,42 @@ java {
     toolchain {
         languageVersion = JavaLanguageVersion.of(17)
     }
+    withSourcesJar()
 }
 
 test {
     useJUnitPlatform()
     testLogging {
         events 'passed', 'skipped', 'failed'
+    }
+}
+
+publishing {
+    publications {
+        mavenJava(MavenPublication) {
+            from components.java
+            artifactId = 'friendshield-core'
+            pom {
+                name = 'FriendShield Core'
+                description = 'Pure Java 17 domain, identity, validation, profile, and UI state core for FriendShield.'
+                url = 'https://github.com/Syxlor/FriendShield'
+                licenses {
+                    license {
+                        name = 'MIT License'
+                        url = 'https://opensource.org/licenses/MIT'
+                    }
+                }
+            }
+        }
+    }
+    repositories {
+        maven {
+            name = 'GitHubPackages'
+            url = uri('https://maven.pkg.github.com/Syxlor/FriendShield')
+            credentials {
+                username = project.findProperty('gpr.user') ?: System.getenv('GITHUB_ACTOR') ?: ''
+                password = project.findProperty('gpr.key') ?: System.getenv('GITHUB_TOKEN') ?: ''
+            }
+        }
     }
 }
