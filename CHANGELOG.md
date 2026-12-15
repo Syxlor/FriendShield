@@ -2,11 +2,17 @@
 
 All notable changes to **FriendShield** will be documented in this file.
 
+## [1.0.2] - 2026-12-15
+
+### Changed
+- **Package refactor:** Migrated all Java packages, Mixin configs, Fabric entrypoints, and Maven coordinates from `dev.friendshield` to `tasfiq.syxlorstudio.friendshield`.
+- **License update:** Changed project license from MIT to **All Rights Reserved** ([LICENSE](LICENSE)) — allowing GitHub forks and upstream Pull Requests while requiring explicit prior written permission for copying, modifying, redistributing, or using modified builds personally or publicly.
+
 ## [1.0.1] - 2026-12-15
 
 ### Added
 - **Minecraft `26.3` and `26.4` support** (`era-26.3` for SDL3 `InputConstants`/`KeyEvent`/`Blaze3D.openPath`, and `era-26.4` for `GuiPipeline.TEXTURED` and single-argument GUI extraction hooks), bringing total support to **29 stable releases (`1.19.1`–`26.4`)**.
-- **GitHub Packages Maven publishing** (`dev.friendshield:friendshield-core` and `dev.friendshield:friendshield`) via `https://maven.pkg.github.com/Syxlor/FriendShield` and automated workflow publishing.
+- **GitHub Packages Maven publishing** (`tasfiq.syxlorstudio.friendshield:friendshield-core` and `tasfiq.syxlorstudio.friendshield:friendshield`) via `https://maven.pkg.github.com/Syxlor/FriendShield` and automated workflow publishing.
 
 ### Changed
 - **Updated official FriendShield logo (`assets/friendshield/icon.png`)** across all 29 version JARs (`1.19.1`–`26.4`).

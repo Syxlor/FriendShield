@@ -11,7 +11,7 @@ A lightweight, client-side **Fabric** utility mod for Minecraft Java Edition **`
 **Author:** Tasfiq • **Mod Development Team:** [SYXLOR STUDIOS](https://github.com/Syxlor)
 
 [![Modrinth](https://img.shields.io/badge/Modrinth-friendshield-1bd96a?logo=modrinth)](https://modrinth.com/project/friendshield)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![License: All Rights Reserved](https://img.shields.io/badge/License-All%20Rights%20Reserved-red.svg)](LICENSE)
 
 </div>
 
@@ -265,6 +265,7 @@ python .\scripts\publish_modrinth.py
 - **Contributing:** Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
 - **Code of Conduct:** All contributors are expected to follow [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 - **Bug Reports & Feature Requests:** Open an issue using the [GitHub Issue Templates](https://github.com/Syxlor/FriendShield/issues/new/choose).
+- **Documentation & Guides:** Visit the [FriendShield Wiki](https://github.com/Syxlor/FriendShield/wiki).
 - **Security Issues:** Report privately via [GitHub Security Advisories](https://github.com/Syxlor/FriendShield/security/advisories/new).
 - **Troubleshooting:** Check [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md).
 
@@ -274,4 +275,4 @@ python .\scripts\publish_modrinth.py
 
 - **Author:** **Tasfiq**
 - **Mod Development Team:** **SYXLOR STUDIOS**
-- **License:** Released under the [MIT License](LICENSE).
+- **License:** **All Rights Reserved** — see [LICENSE](LICENSE). Forks and upstream contributions via Pull Requests are welcome; copying, modifying, redistributing, or using modified builds (personally or publicly) without explicit prior written permission is prohibited.

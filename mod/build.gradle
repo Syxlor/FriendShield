@@ -173,8 +173,8 @@ publishing {
                 url = 'https://github.com/Syxlor/FriendShield'
                 licenses {
                     license {
-                        name = 'MIT License'
-                        url = 'https://opensource.org/licenses/MIT'
+                        name = 'All Rights Reserved'
+                        url = 'https://github.com/Syxlor/FriendShield/blob/main/LICENSE'
                     }
                 }
             }

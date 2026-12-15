@@ -14,7 +14,7 @@ On Linux/macOS:
 ./gradlew :core:test --no-daemon
 ```
 
-Covered unit test suites (`core/src/test/java/dev/friendshield/`):
+Covered unit test suites (`core/src/test/java/tasfiq/syxlorstudio/friendshield/`):
 - `FriendValidatorTest`: UUID dashed/undashed parsing, `#RRGGBB` normalization, username validation, remote/singleplayer/LAN/IPv6 server key normalization, path traversal rejection.
 - `IdentityAndProtectionTest`: Authenticated vs offline vs unresolved vs username fallback resolution, all master/global/per-friend switch combinations, non-player/self/enemy behavior, server scope & network alias matching, fail-open behavior on spoofed/unresolved identities.
 - `StorageAndMigrationTest`: Atomic saves, bounded rotating backups (`<= 10`), `v0 -> v1` migrations, future schema rejection, backup recovery after corruption, `.corrupt-*` preservation.

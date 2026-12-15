@@ -2,9 +2,11 @@
 
 Thank you for contributing to **FriendShield** by **Tasfiq** and **SYXLOR STUDIOS**.
 
+> **License Note:** FriendShield is **All Rights Reserved** ([LICENSE](LICENSE)). You may fork this repository on GitHub and submit Pull Requests upstream, but copying, redistributing, or making/using modified builds (for personal or public use) without explicit prior written permission is prohibited.
+
 ## Architecture Rules
 
-1. Keep pure domain models, validation, identity resolution, protection decision logic, storage, `.fhprofile` serialization, and UI state/theme logic inside `core/src/main/java/dev/friendshield/` with zero Minecraft or Fabric dependencies (Java 17 bytecode compatibility).
+1. Keep pure domain models, validation, identity resolution, protection decision logic, storage, `.fhprofile` serialization, and UI state/theme logic inside `core/src/main/java/tasfiq/syxlorstudio/friendshield/` with zero Minecraft or Fabric dependencies (Java 17 bytecode compatibility).
 2. Keep Minecraft/Fabric hooks, commands, keybinds, screens, Mixins, and rendering inside `adapters/`.
    - Shared client bootstrap and Mod Menu integration live in `adapters/shared-client/`.
    - Shared resources (`fabric.mod.json`, `icon.png`, `en_us.json`) live in `adapters/shared-resources/`.

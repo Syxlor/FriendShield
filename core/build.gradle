@@ -3,7 +3,7 @@ plugins {
     id 'maven-publish'
 }
 
-group = 'dev.friendshield'
+group = rootProject.findProperty('maven_group') ?: 'tasfiq.syxlorstudio.friendshield'
 version = rootProject.findProperty('mod_version') ?: '1.0.0'
 
 repositories {
@@ -49,8 +49,8 @@ publishing {
                 url = 'https://github.com/Syxlor/FriendShield'
                 licenses {
                     license {
-                        name = 'MIT License'
-                        url = 'https://opensource.org/licenses/MIT'
+                        name = 'All Rights Reserved'
+                        url = 'https://github.com/Syxlor/FriendShield/blob/main/LICENSE'
                     }
                 }
             }

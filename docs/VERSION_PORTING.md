@@ -5,13 +5,13 @@ FriendShield isolates version-independent domain logic from version-specific Min
 ## Reusable Core (`core/`)
 
 `core/` is a pure Java 17 library with zero Minecraft or Fabric dependencies:
-- `dev.friendshield.model`
-- `dev.friendshield.validation`
-- `dev.friendshield.core`
-- `dev.friendshield.storage`
-- `dev.friendshield.profile`
-- `dev.friendshield.service`
-- `dev.friendshield.ui` (`UiTheme`, `FriendShieldController`)
+- `tasfiq.syxlorstudio.friendshield.model`
+- `tasfiq.syxlorstudio.friendshield.validation`
+- `tasfiq.syxlorstudio.friendshield.core`
+- `tasfiq.syxlorstudio.friendshield.storage`
+- `tasfiq.syxlorstudio.friendshield.profile`
+- `tasfiq.syxlorstudio.friendshield.service`
+- `tasfiq.syxlorstudio.friendshield.ui` (`UiTheme`, `FriendShieldController`)
 
 `:mod` embeds compiled `:core` classes directly into every release JAR.
 

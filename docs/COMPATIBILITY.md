@@ -9,7 +9,7 @@
 
 ## Mod Compatibility
 
-- **Mod Menu** — Optional soft dependency via `ModMenuApi` (`adapters/shared-client/client/java/dev/friendshield/client/compat/FriendShieldModMenuIntegration.java`). Adds a Config button in the Mods screen.
+- **Mod Menu** — Optional soft dependency via `ModMenuApi` (`adapters/shared-client/client/java/tasfiq/syxlorstudio/friendshield/client/compat/FriendShieldModMenuIntegration.java`). Adds a Config button in the Mods screen.
 - **Sodium / Lithium / Iris / EntityCulling / ImmediatelyFast** — FriendShield avoids invasive global rendering patches and keeps Mixins narrow to entity glow/name-tag hooks and outgoing melee/piercing checks.
 - **Lunar Client / Custom Launchers** — Uses standard Fabric APIs and avoids modifying launcher internals.
 

@@ -10,15 +10,15 @@
   "contributors": [
     "SYXLOR STUDIOS"
   ],
-  "license": "MIT",
+  "license": "All Rights Reserved",
   "icon": "assets/friendshield/icon.png",
   "environment": "client",
   "entrypoints": {
     "client": [
-      "dev.friendshield.client.FriendShieldClient"
+      "tasfiq.syxlorstudio.friendshield.client.FriendShieldClient"
     ],
     "modmenu": [
-      "dev.friendshield.client.compat.FriendShieldModMenuIntegration"
+      "tasfiq.syxlorstudio.friendshield.client.compat.FriendShieldModMenuIntegration"
     ]
   },
   "mixins": [

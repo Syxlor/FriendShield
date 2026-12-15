@@ -6,7 +6,7 @@ FriendShield is structured as a clean, multi-version Gradle workspace separating
 
 | Path | Responsibility |
 | :--- | :--- |
-| `core/` | Pure Java 17 library (`dev.friendshield.*`) with zero Minecraft or Fabric dependencies. Contains domain models, validation, identity resolution, protection rules, atomic JSON storage, `.fhprofile` codec, application services, `UiTheme`, and `FriendShieldController`. |
+| `core/` | Pure Java 17 library (`tasfiq.syxlorstudio.friendshield.*`) with zero Minecraft or Fabric dependencies. Contains domain models, validation, identity resolution, protection rules, atomic JSON storage, `.fhprofile` codec, application services, `UiTheme`, and `FriendShieldController`. |
 | `mod/` | Dynamic Fabric Loom build target configured by `versions/<mc>.properties` (`-PtargetMc=<version>`). Embeds `:core` classes and copies the final JAR to `releases/mc-<version>/`. |
 | `adapters/shared-client/` | Shared client bootstrap (`FriendShieldApp`, `FriendShieldClient`) and optional Mod Menu integration (`FriendShieldModMenuIntegration`). |
 | `adapters/shared-resources/` | Shared `fabric.mod.json`, official mod icon (`assets/friendshield/icon.png`), and localization (`en_us.json`). |

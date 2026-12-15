@@ -2,7 +2,7 @@
 
 ## Supported Versions
 
-Only the latest release of **FriendShield** (`1.0.1`) across the 29 supported stable Minecraft versions (`1.19.1`–`26.4`) receives fixes and updates.
+Only the latest release of **FriendShield** (`1.0.2`) across the 29 supported stable Minecraft versions (`1.19.1`–`26.4`) receives fixes and updates.
 
 ## Reporting a Vulnerability
 

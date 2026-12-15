@@ -1,21 +1,59 @@
-MIT License
+FriendShield Proprietary & Source-Available License (All Rights Reserved)
 
-Copyright (c) 2026 Tasfiq / SYXLOR STUDIOS (FriendShield)
+Copyright (c) 2026 Tasfiq / SYXLOR STUDIOS. All Rights Reserved.
+Official Repository: https://github.com/Syxlor/FriendShield
+Official Modrinth:   https://modrinth.com/mod/friendshield
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+1. Grant of Limited Rights
+------------------------
+This repository is made publicly viewable so players and contributors can
+inspect the code, fork the repository on GitHub, and submit improvements.
+Unless you have obtained explicit prior written permission from the copyright
+holder (Tasfiq / SYXLOR STUDIOS), ALL RIGHTS ARE RESERVED except for the
+limited permissions expressly granted below:
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+  a) End-User Gameplay Use:
+     You may download and run unmodified official release builds of
+     FriendShield (distributed via official Modrinth or GitHub Releases)
+     strictly for playing Minecraft.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  b) Viewing, GitHub Forks, and Upstream Contributions:
+     You may view the source code, create a fork on GitHub for the purpose of
+     contributing back to the official repository, and submit Pull Requests to
+     https://github.com/Syxlor/FriendShield. By submitting a Pull Request or
+     contribution, you grant Tasfiq / SYXLOR STUDIOS a perpetual, worldwide,
+     royalty-free, irrevocable license to use, modify, and distribute your
+     contribution as part of FriendShield.
+
+2. Restrictions (No Copying, Modification, or Unauthorized Use)
+----------------------------------------------------------------
+Without explicit prior written permission from Tasfiq / SYXLOR STUDIOS, you
+are strictly prohibited from:
+
+  a) Copying or using any part of the source code, compiled binaries, assets,
+     or branding in any other project, mod, client, or product.
+
+  b) Modifying, editing, adapting, translating, rebranding, or creating
+     derivative works or custom builds of FriendShield—whether for personal use
+     or for public use or distribution.
+
+  c) Redistributing, re-uploading, mirroring, selling, or publishing the source
+     code, official builds, or modified builds on any website, launcher,
+     repository, or platform.
+
+3. Requesting Permission
+------------------------
+If you wish to request permission to modify FriendShield, reuse any code or
+assets, or redistribute builds, you must contact Tasfiq / SYXLOR STUDIOS in
+advance via https://github.com/Syxlor/FriendShield or https://discord.gg/NGkQnTq3qJ
+and receive explicit written approval before doing so.
+
+4. Disclaimer of Warranty & Limitation of Liability
+---------------------------------------------------
+THIS SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT, OR OTHERWISE, ARISING FROM,
+OUT OF, OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
