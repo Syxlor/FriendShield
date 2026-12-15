@@ -75,7 +75,16 @@ jobs:
         env:
           GITHUB_ACTOR: ${{ github.actor }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: ./gradlew :core:publish --no-daemon
+        run: |
+          set +e
+          OUT=$(./gradlew :core:publish --no-daemon 2>&1)
+          RC=$?
+          echo "$OUT"
+          if [ $RC -ne 0 ] && echo "$OUT" | grep -q "status code 409"; then
+            echo "::notice::Core package version already published to GitHub Packages; skipping."
+            exit 0
+          fi
+          exit $RC
 
   build-targets:
     needs: core-tests
@@ -132,14 +141,23 @@ jobs:
       - name: Build target ${{ matrix.mc }}
         run: |
           chmod +x ./gradlew
-          ./gradlew :mod:build --no-daemon "-PtargetMc=${{ matrix.mc }}"
+          ./gradlew :mod:build --no-daemon "-PtargetMc=${{ matrix.mc }}" || ./gradlew :mod:build --no-daemon --refresh-dependencies "-PtargetMc=${{ matrix.mc }}"
 
       - name: Publish mod package for ${{ matrix.mc }} to GitHub Packages
         if: ${{ github.event_name == 'release' || (inputs.publish_packages && !inputs.dry_run) }}
         env:
           GITHUB_ACTOR: ${{ github.actor }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: ./gradlew :mod:publish --no-daemon "-PtargetMc=${{ matrix.mc }}"
+        run: |
+          set +e
+          OUT=$(./gradlew :mod:publish --no-daemon "-PtargetMc=${{ matrix.mc }}" 2>&1)
+          RC=$?
+          echo "$OUT"
+          if [ $RC -ne 0 ] && echo "$OUT" | grep -q "status code 409"; then
+            echo "::notice::Mod package for ${{ matrix.mc }} already published to GitHub Packages; skipping."
+            exit 0
+          fi
+          exit $RC
 
       - name: Upload built JAR artifact for ${{ matrix.mc }}
         uses: actions/upload-artifact@v4

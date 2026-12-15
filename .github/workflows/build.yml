@@ -88,7 +88,7 @@ jobs:
       - name: Build target ${{ matrix.mc }}
         run: |
           chmod +x ./gradlew
-          ./gradlew :mod:build --no-daemon "-PtargetMc=${{ matrix.mc }}"
+          ./gradlew :mod:build --no-daemon "-PtargetMc=${{ matrix.mc }}" || ./gradlew :mod:build --no-daemon --refresh-dependencies "-PtargetMc=${{ matrix.mc }}"
 
       - name: Upload release JAR for ${{ matrix.mc }}
         uses: actions/upload-artifact@v4
