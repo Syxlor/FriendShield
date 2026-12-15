@@ -54,7 +54,7 @@ releases/mc-<version>/friendshield-<mod_version>+mc<version>.jar
 GitHub Actions includes two workflows under `.github/workflows/`:
 
 1. **`build.yml` (`Build and Test`):** Runs on every push/PR to `main`. Executes `:core:test` on JDK 17 and builds all 27 stable Minecraft releases (`1.19.1`–`26.2`), uploading each JAR as a workflow artifact.
-2. **`release-modrinth.yml` (`Release and Publish to Modrinth`):** Runs on GitHub Release publish, `v*` tag push, or manual **Run workflow** dispatch. It runs `:core:test`, builds all 27 JARs, optionally attaches them to a GitHub Release, and uploads each version directly to **Modrinth** (`https://modrinth.com/project/friendshield`) via `scripts/publish_modrinth.py`.
+2. **`release-modrinth.yml` (`Release and Publish to Modrinth`):** Runs on GitHub Release publish or manual **Run workflow** dispatch. It runs `:core:test`, builds all 27 JARs, optionally attaches them to a GitHub Release, and uploads each version directly to **Modrinth** (`https://modrinth.com/project/friendshield`) via `scripts/publish_modrinth.py`.
 
 ### Configuring Your Modrinth API Key (`MODRINTH_TOKEN`)
 
