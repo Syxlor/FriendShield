@@ -1,0 +1,15 @@
+.gradle/
+build/
+run/
+out/
+logs/
+*.iml
+.idea/
+.vscode/
+*.log
+.DS_Store
+.env
+.env.*
+*.token
+*.key
+local.properties

@@ -1,0 +1,15 @@
+# Auto-detect text files and normalize line endings in the index
+* text=auto eol=lf
+
+# Platform-native scripts
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+*.sh text eol=lf
+gradlew text eol=lf
+
+# Binary assets and release artifacts
+*.jar binary
+*.png binary
+*.jpg binary
+*.ico binary
