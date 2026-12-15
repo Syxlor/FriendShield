@@ -24,7 +24,7 @@ Thank you for contributing to **FriendShield** by **Tasfiq** and **SYXLOR STUDIO
 - `adapters/` — Shared client code, shared resources, and per-era version adapters
 - `versions/` — Per-release property descriptors (`1.19.1` through `26.4`)
 - `scripts/` — Batch build scripts (`build-all.ps1`, `build-all.sh`)
-- `releases/` — Built release JARs organized by Minecraft version (`releases/mc-<version>/`)
+- `releases/` — Local build output directory organized by Minecraft version (`releases/mc-<version>/`)
 - `docs/` — Technical documentation
 
 ## Running Checks

@@ -6,7 +6,7 @@ All notable changes to **FriendShield** will be documented in this file.
 
 ### Changed
 - **Package refactor:** Migrated all Java packages, Mixin configs, Fabric entrypoints, and Maven coordinates from `dev.friendshield` to `tasfiq.syxlorstudio.friendshield`.
-- **License update:** Changed project license from MIT to **All Rights Reserved** ([LICENSE](LICENSE)) — allowing GitHub forks and upstream Pull Requests while requiring explicit prior written permission for copying, modifying, redistributing, or using modified builds personally or publicly.
+- **License update:** Changed project license from MIT to **All Rights Reserved** ([LICENSE](https://github.com/Syxlor/FriendShield/blob/main/LICENSE)) — allowing GitHub forks and upstream Pull Requests while requiring explicit prior written permission for copying, modifying, redistributing, or using modified builds personally or publicly.
 
 ## [1.0.1] - 2026-12-15
 

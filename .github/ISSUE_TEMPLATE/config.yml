@@ -1,7 +1,7 @@
 blank_issues_enabled: false
 contact_links:
   - name: Modrinth Project Page
-    url: https://modrinth.com/project/friendshield
+    url: https://modrinth.com/mod/friendshield
     about: Download official verified builds and view release notes on Modrinth.
   - name: Security Vulnerability Report
     url: https://github.com/Syxlor/FriendShield/security/advisories/new

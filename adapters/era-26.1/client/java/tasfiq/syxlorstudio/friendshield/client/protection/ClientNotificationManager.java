@@ -12,7 +12,7 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Throttled client-side feedback manager for blocked attacks and optional diagnostics (26.1-26.2).
+ * Throttled client-side feedback manager for blocked attacks and optional diagnostics (26.1+).
  */
 public final class ClientNotificationManager {
     private static final long THROTTLE_MS = 1500L;

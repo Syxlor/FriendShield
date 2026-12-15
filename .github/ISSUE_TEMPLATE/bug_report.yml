@@ -10,7 +10,7 @@ body:
     id: mc_version
     attributes:
       label: Minecraft & FriendShield Version
-      placeholder: "e.g., Minecraft 1.21.11 / FriendShield 1.0.0+mc1.21.11"
+      placeholder: "e.g., Minecraft 1.21.11 / FriendShield 1.0.2+mc1.21.11"
     validations:
       required: true
   - type: input

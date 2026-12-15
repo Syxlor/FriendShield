@@ -1107,7 +1107,7 @@ public final class FriendShieldScreen extends Screen {
         font.draw(poseStack, "Combat Protection", lx, card1Y + 9, sectionFg);
 
         font.draw(poseStack, "Melee Attack Protection", lx, card1Y + 26, UiTheme.TEXT_PRIMARY);
-        font.draw(poseStack, "Blocks melee hits & 1.21.11 piercing stab", lx, card1Y + 37, UiTheme.TEXT_SECONDARY);
+        font.draw(poseStack, "Blocks outgoing melee hits against friends", lx, card1Y + 37, UiTheme.TEXT_SECONDARY);
 
         font.draw(poseStack, "Projectile Launch Protection", lx, card1Y + 60, UiTheme.TEXT_PRIMARY);
         font.draw(poseStack, "Bow, Crossbow, Trident, Snowball, Egg, Wind Charge", lx, card1Y + 71, UiTheme.TEXT_SECONDARY);

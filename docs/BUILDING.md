@@ -54,7 +54,7 @@ releases/mc-<version>/friendshield-<mod_version>+mc<version>.jar
 GitHub Actions includes two workflows under `.github/workflows/`:
 
 1. **`build.yml` (`Build and Test`):** Runs on every push/PR to `main`. Executes `:core:test` on JDK 17 and builds all 29 stable Minecraft releases (`1.19.1`–`26.4`), uploading each JAR as a workflow artifact.
-2. **`release-modrinth.yml` (`Release and Publish to Modrinth`):** Runs on GitHub Release publish or manual **Run workflow** dispatch. It runs `:core:test`, builds all 29 JARs, publishes Maven packages (`:core` and `:mod`) to **GitHub Packages**, optionally attaches all JARs to a GitHub Release, and uploads each version directly to **Modrinth** (`https://modrinth.com/project/friendshield`) via `scripts/publish_modrinth.py`.
+2. **`release-modrinth.yml` (`Release and Publish to Modrinth`):** Runs on GitHub Release publish or manual **Run workflow** dispatch. It runs `:core:test`, builds all 29 JARs, publishes Maven packages (`:core` and `:mod`) to **GitHub Packages**, optionally attaches all JARs to a GitHub Release, and uploads each version directly to **Modrinth** (`https://modrinth.com/mod/friendshield`) via `scripts/publish_modrinth.py`.
 
 ### Configuring Your Modrinth API Key (`MODRINTH_TOKEN`)
 
@@ -64,7 +64,7 @@ Never commit API tokens into source files. Instead:
 2. On GitHub, open **`https://github.com/Syxlor/FriendShield/settings/secrets/actions`**, click **New repository secret**:
    - **Name:** `MODRINTH_TOKEN`
    - **Secret:** paste your Modrinth PAT
-3. Trigger **Release and Publish to Modrinth** from the **Actions** tab (or push a tag like `v1.0.0`).
+3. Trigger **Release and Publish to Modrinth** from the **Actions** tab (or push a tag like `v1.0.2`).
 
 Or publish directly from your terminal using an environment variable:
 

@@ -5,6 +5,7 @@ import tasfiq.syxlorstudio.friendshield.client.command.FriendShieldCommands;
 import tasfiq.syxlorstudio.friendshield.client.input.FriendShieldKeybinds;
 import tasfiq.syxlorstudio.friendshield.client.server.ClientServerContextResolver;
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.loader.api.FabricLoader;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -21,6 +22,10 @@ public final class FriendShieldClient implements ClientModInitializer {
         FriendShieldApp.get().protection().registerFabricCallbacks();
         FriendShieldKeybinds.register();
         FriendShieldCommands.register();
-        LOGGER.info("{} initialized cleanly for Minecraft 1.21.11", FriendShieldConstants.MOD_NAME);
+        String mcVersion = FabricLoader.getInstance()
+                .getModContainer("minecraft")
+                .map(c -> c.getMetadata().getVersion().getFriendlyString())
+                .orElse("unknown");
+        LOGGER.info("{} initialized cleanly for Minecraft {}", FriendShieldConstants.MOD_NAME, mcVersion);
     }
 }

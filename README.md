@@ -10,7 +10,7 @@ A lightweight, client-side **Fabric** utility mod for Minecraft Java Edition **`
 
 **Author:** Tasfiq • **Mod Development Team:** [SYXLOR STUDIOS](https://github.com/Syxlor)
 
-[![Modrinth](https://img.shields.io/badge/Modrinth-friendshield-1bd96a?logo=modrinth)](https://modrinth.com/project/friendshield)
+[![Modrinth](https://img.shields.io/badge/Modrinth-friendshield-1bd96a?logo=modrinth)](https://modrinth.com/mod/friendshield)
 [![License: All Rights Reserved](https://img.shields.io/badge/License-All%20Rights%20Reserved-red.svg)](LICENSE)
 
 </div>
@@ -66,7 +66,7 @@ A lightweight, client-side **Fabric** utility mod for Minecraft Java Edition **`
 
 ## Compatibility & Supported Versions
 
-FriendShield targets **29 stable Minecraft Java Edition releases** from **`1.19.1` through `26.4`** *(no snapshots or experimental releases)*. Compiled release JARs live under `releases/mc-<version>/`.
+FriendShield targets **29 stable Minecraft Java Edition releases** from **`1.19.1` through `26.4`** *(no snapshots or experimental releases)*. Prebuilt official JARs are published on [Modrinth](https://modrinth.com/mod/friendshield) and [GitHub Releases](https://github.com/Syxlor/FriendShield/releases); local builds output compiled JARs under `releases/mc-<version>/`.
 
 | Minecraft | Java | Fabric API | Mod Menu *(optional)* | Adapter Era | Loom Plugin |
 | :--- | :---: | :--- | :--- | :--- | :--- |
@@ -106,7 +106,7 @@ FriendShield targets **29 stable Minecraft Java Edition releases** from **`1.19.
 
 1. Install **Fabric Loader** for your Minecraft version.
 2. Download and install the matching **Fabric API** version for your Minecraft version.
-3. Download `friendshield-1.0.0+mc<version>.jar` from [Modrinth](https://modrinth.com/project/friendshield), [GitHub Releases](https://github.com/Syxlor/FriendShield/releases), or `releases/mc-<version>/` in this repository, and place it inside `.minecraft/mods/`.
+3. Download `friendshield-1.0.2+mc<version>.jar` from [Modrinth](https://modrinth.com/mod/friendshield) or [GitHub Releases](https://github.com/Syxlor/FriendShield/releases), and place it inside `.minecraft/mods/`.
 4. *(Optional)* Install **Mod Menu** for a quick Settings button in Minecraft's Mods list.
 5. Launch Minecraft and press **`F8`** (or run **`/fs gui`**) in-game.
 
@@ -186,7 +186,7 @@ FriendShield/
 │   └── era-*/                    # Thin per-era Minecraft/Fabric API adapters
 ├── versions/                     # Per-release .properties descriptors (1.19.1–26.4)
 ├── scripts/                      # build-all.ps1, build-all.sh, publish_modrinth.py
-├── releases/                     # Compiled release JARs organized by mc-<version>/
+├── releases/                     # Local build output directory (mc-<version>/)
 ├── docs/                         # Technical documentation suite
 └── .github/                      # CI/CD workflows, issue templates, and PR template
 ```
@@ -237,7 +237,7 @@ This repository includes `.github/workflows/build.yml` (CI build/test on push/PR
 1. Generate a Personal Access Token on Modrinth (**Account Settings → Personal Access Tokens**) with **`CREATE_VERSION`** scope.
 2. In your GitHub repository, open **Settings → Secrets and variables → Actions → New repository secret**.
 3. Set **Name** = `MODRINTH_TOKEN` and paste your token as the **Secret**.
-4. Trigger **Release and Publish to Modrinth** in GitHub **Actions** (or publish a GitHub Release / push a `v*` tag). All 29 version builds publish to **`https://modrinth.com/project/friendshield`**, GitHub Releases, and GitHub Packages (`https://maven.pkg.github.com/Syxlor/FriendShield`).
+4. Trigger **Release and Publish to Modrinth** in GitHub **Actions** (or publish a GitHub Release / push a `v*` tag). All 29 version builds publish to **`https://modrinth.com/mod/friendshield`**, GitHub Releases, and GitHub Packages (`https://maven.pkg.github.com/Syxlor/FriendShield`).
 
 You can also upload built `releases/` JARs directly from your terminal without saving the key to disk:
 
