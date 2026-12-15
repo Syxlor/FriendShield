@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "package": "dev.friendshield.client.mixin",
+  "compatibilityLevel": "${mixin_compat_level}",
+  "client": [
+    "MultiPlayerGameModeMixin",
+    "AvatarRendererMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}

@@ -1,0 +1,79 @@
+package dev.friendshield.client.render;
+
+import dev.friendshield.client.FriendShieldApp;
+import dev.friendshield.client.server.ClientServerContextResolver;
+import dev.friendshield.core.FriendIndex;
+import dev.friendshield.core.IdentityMatchResult;
+import dev.friendshield.core.IdentityResolver;
+import dev.friendshield.core.ObservedPlayer;
+import dev.friendshield.core.ServerContext;
+import dev.friendshield.model.FriendRecord;
+import dev.friendshield.model.GlobalSettings;
+import net.minecraft.client.Minecraft;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
+
+/**
+ * Pure read-only visual adapter for per-friend client-side glow and custom name-tag colors (1.21.2-1.21.8).
+ */
+public final class FriendVisualResolver {
+    private FriendVisualResolver() {
+    }
+
+    public static Component recolorNameTag(Player player, Component original) {
+        if (original == null) {
+            return null;
+        }
+        FriendRecord friend = resolveMatchedFriend(player);
+        if (friend != null && friend.settings().nameTagEnabled()) {
+            int rgb = friend.settings().rgb();
+            return Component.empty().append(original).withStyle(style -> style.withColor(rgb));
+        }
+        return original;
+    }
+
+    public static boolean shouldFriendGlow(Entity entity) {
+        FriendRecord friend = resolveMatchedFriend(entity);
+        return friend != null && friend.settings().glowEnabled();
+    }
+
+    public static int resolveFriendGlowRgb(Entity entity) {
+        if (!(entity instanceof Player)) {
+            return -1;
+        }
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.level == null || entity.level() != mc.level) {
+            return -1;
+        }
+        FriendRecord friend = resolveMatchedFriend(entity);
+        if (friend != null && friend.settings().glowEnabled()) {
+            return friend.settings().rgb();
+        }
+        return -1;
+    }
+
+    private static FriendRecord resolveMatchedFriend(Entity entity) {
+        if (!(entity instanceof Player player)) {
+            return null;
+        }
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player != null && player.getUUID().equals(mc.player.getUUID())) {
+            return null;
+        }
+        FriendShieldApp app = FriendShieldApp.get();
+        GlobalSettings settings = app.settings().snapshot();
+        if (!settings.masterEnabled()) {
+            return null;
+        }
+        ServerContext ctx = app.friends().currentServerContext();
+        FriendIndex index = app.friends().getIndexSnapshot();
+        ObservedPlayer observed = ClientServerContextResolver.fromPlayer(player, ctx.onlineModeLikely());
+        IdentityMatchResult match = IdentityResolver.resolve(index, observed, ctx);
+        if (match.status() != IdentityMatchResult.Status.MATCHED || match.matchedFriend() == null) {
+            return null;
+        }
+        FriendRecord friend = match.matchedFriend();
+        return friend.scope().matches(ctx.effectiveBindingKeys()) ? friend : null;
+    }
+}

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "friendshield",
+  "version": "${version}",
+  "name": "FriendShield",
+  "description": "Protect Your Friends. Own the Fight. Client-side friendly-fire protection, friend management, per-friend visuals, and shareable profiles.",
+  "authors": [
+    "Tasfiq"
+  ],
+  "contributors": [
+    "SYXLOR STUDIOS"
+  ],
+  "license": "MIT",
+  "icon": "assets/friendshield/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.friendshield.client.FriendShieldClient"
+    ],
+    "modmenu": [
+      "dev.friendshield.client.compat.FriendShieldModMenuIntegration"
+    ]
+  },
+  "mixins": [
+    {
+      "config": "friendshield.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_min_version}",
+    "minecraft": "${minecraft_version}",
+    "java": ">=${java_version}",
+    "fabric-api": "*"
+  },
+  "suggests": {
+    "modmenu": "*"
+  }
+}

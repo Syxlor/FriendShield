@@ -1,0 +1,11 @@
+{
+  "key.category.friendshield.main": "FriendShield",
+  "key.friendshield.open_gui": "Open FriendShield GUI",
+  "key.friendshield.toggle_protection": "Toggle Attack Protection",
+  "key.friendshield.toggle_master": "Toggle Master Switch",
+  "screen.friendshield.title": "FriendShield",
+  "screen.friendshield.tab.friends": "Friends",
+  "screen.friendshield.tab.protection": "Protection",
+  "screen.friendshield.tab.profiles": "Profiles",
+  "screen.friendshield.tab.settings": "Settings"
+}

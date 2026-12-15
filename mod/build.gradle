@@ -1,0 +1,163 @@
+def targetMc = (project.findProperty('targetMc') ?: '1.21.11').toString()
+def targetPropsFile = rootProject.file("versions/${targetMc}.properties")
+if (!targetPropsFile.exists()) {
+    throw new GradleException("Unknown targetMc '${targetMc}'. Missing ${targetPropsFile}")
+}
+
+def targetProps = new Properties()
+targetPropsFile.withInputStream { targetProps.load(it) }
+
+def mcVersion = targetProps.getProperty('minecraft_version')
+def fapiVersion = targetProps.getProperty('fabric_api_version')
+def modMenuVersion = targetProps.getProperty('modmenu_version')
+def javaVer = Integer.parseInt(targetProps.getProperty('java_version'))
+def loomPlugin = targetProps.getProperty('loom_plugin')
+def adapterEra = targetProps.getProperty('adapter_era')
+def mcDepRange = targetProps.getProperty('mc_dep_range')
+def loaderMinVersion = targetProps.getProperty('loader_min_version')
+def isRemapped = (loomPlugin == 'net.fabricmc.fabric-loom-remap')
+
+apply plugin: loomPlugin
+apply plugin: 'maven-publish'
+
+version = "${rootProject.mod_version}+mc${mcVersion}"
+group = rootProject.maven_group
+
+base {
+    archivesName = rootProject.archives_base_name
+}
+
+repositories {
+    mavenCentral()
+    maven {
+        name = 'Terraformers'
+        url = 'https://maven.terraformersmc.com/'
+    }
+    maven {
+        name = 'Nucleoid'
+        url = 'https://maven.nucleoid.xyz/'
+    }
+}
+
+loom {
+    splitEnvironmentSourceSets()
+
+    mods {
+        "friendshield" {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.client
+        }
+    }
+
+    runs {
+        client {
+            client()
+            setConfigName("Minecraft ${mcVersion} Client")
+            ideConfigGenerated(false)
+            runDir(rootProject.file("run/${mcVersion}").absolutePath)
+        }
+    }
+}
+
+sourceSets {
+    main {
+        resources {
+            srcDir rootProject.file('adapters/shared-resources/main')
+        }
+    }
+    client {
+        java {
+            srcDir rootProject.file('adapters/shared-client/client/java')
+            srcDir rootProject.file("adapters/${adapterEra}/client/java")
+        }
+        resources {
+            srcDir rootProject.file("adapters/${adapterEra}/client/resources")
+            srcDir rootProject.file('adapters/shared-resources/client')
+        }
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${mcVersion}"
+    if (isRemapped) {
+        mappings loom.officialMojangMappings()
+        modImplementation "net.fabricmc:fabric-loader:${rootProject.loader_version}"
+        modImplementation "net.fabricmc.fabric-api:fabric-api:${fapiVersion}"
+        modCompileOnly "com.terraformersmc:modmenu:${modMenuVersion}"
+    } else {
+        implementation "net.fabricmc:fabric-loader:${rootProject.loader_version}"
+        implementation "net.fabricmc.fabric-api:fabric-api:${fapiVersion}"
+        compileOnly "com.terraformersmc:modmenu:${modMenuVersion}"
+    }
+
+    implementation project(':core')
+}
+
+processClientResources {
+    def mixinCompat = "JAVA_${javaVer}"
+    inputs.property "mixin_compat_level", mixinCompat
+    filesMatching("friendshield.client.mixins.json") {
+        expand("mixin_compat_level": mixinCompat)
+    }
+}
+
+processResources {
+    def modVer = project.version
+    def mcDep = mcDepRange
+    def loaderMin = loaderMinVersion
+    def javaMin = javaVer.toString()
+
+    inputs.property "version", modVer
+    inputs.property "minecraft_version", mcDep
+    inputs.property "loader_min_version", loaderMin
+    inputs.property "java_version", javaMin
+
+    filesMatching("fabric.mod.json") {
+        expand(
+            "version": modVer,
+            "minecraft_version": mcDep,
+            "loader_min_version": loaderMin,
+            "java_version": javaMin
+        )
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.encoding = "UTF-8"
+    it.options.release = javaVer
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(javaVer)
+    }
+    withSourcesJar()
+    sourceCompatibility = JavaVersion.toVersion(javaVer)
+    targetCompatibility = JavaVersion.toVersion(javaVer)
+}
+
+jar {
+    def projectName = project.base.archivesName.get()
+    inputs.property "projectName", projectName
+
+    from(project(':core').sourceSets.main.output)
+    from(rootProject.file("LICENSE")) {
+        rename { "${it}_${projectName}" }
+    }
+}
+
+tasks.register('copyReleaseJar', Copy) {
+    def releaseDir = rootProject.file("releases/mc-${mcVersion}")
+    if (isRemapped) {
+        dependsOn tasks.named('remapJar')
+        from(tasks.named('remapJar').flatMap { it.archiveFile })
+    } else {
+        dependsOn tasks.named('jar')
+        from(tasks.named('jar').flatMap { it.archiveFile })
+    }
+    into releaseDir
+}
+
+tasks.named('build') {
+    finalizedBy tasks.named('copyReleaseJar')
+}
